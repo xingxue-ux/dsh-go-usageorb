@@ -1,0 +1,53 @@
+{
+  "name": "dsh-go-usageorb",
+  "version": "0.5.0",
+  "description": "Floating usage orb for DSH Go: Mistral budget plus local token totals, tap for details.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "cordis",
+    "mistral",
+    "usage",
+    "quota"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xingxue-ux/dsh-go-usageorb.git"
+  },
+  "author": "xingxue-ux",
+  "bugs": {
+    "url": "https://github.com/xingxue-ux/dsh-go-usageorb/issues"
+  },
+  "homepage": "https://github.com/xingxue-ux/dsh-go-usageorb#readme"
+}

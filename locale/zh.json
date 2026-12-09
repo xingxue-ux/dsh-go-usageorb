@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mistral 用量浮标",
+    "description": "在界面上悬浮一个圆球，显示 Mistral 额度，点开看 token 用量。"
+  }
+}
