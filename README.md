@@ -23,8 +23,18 @@ A floating usage orb for DSH Go. It shows your Mistral plan budget and local tok
 
 主机需要 DSH ≥ 0.2.1-rc.2，且带 dsh-go 桥接。
 
+从 [Releases](https://github.com/xingxue-ux/dsh-go-usageorb/releases) 下载 `dsh-go-usageorb-0.5.0.tgz`：
+
 ```sh
-dsh plugin --profile web add dsh-go-usageorb
+dsh plugin --profile web add ./dsh-go-usageorb-0.5.0.tgz
+```
+
+DSH Go 也可以在「设置 → 插件 → 从本地导入」里直接选这个 tgz。
+
+直接从仓库装也行：
+
+```sh
+dsh plugin --profile web add https://github.com/xingxue-ux/dsh-go-usageorb
 ```
 
 然后在 `$DSH_HOME/dsh-go/ui.json` 里把它放到浮层座位：
