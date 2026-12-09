@@ -95,6 +95,21 @@ dsh plugin --profile web remove dsh-go-usageorb
 | `dsh-go-usageorb`（本插件） | 只读展示：两本预算的百分比、上限、重置日，以及本机 token |
 | 反代（如 `mistral-fandai`） | 计费路由：给请求补 `metadata.call_source`，让第三方客户端的调用落在 Vibe 额度上 |
 
+### 一起安装
+
+反代在 [xingxue-ux/mistral-fandai](https://github.com/xingxue-ux/mistral-fandai)，自带 `install.sh`；浮标从 npm 装。两条命令，顺序无所谓：
+
+```sh
+# 1. 计费路由：反代 + 看护进程
+git clone https://github.com/xingxue-ux/mistral-fandai.git
+cd mistral-fandai && sh install.sh
+
+# 2. 只读展示：额度球
+dsh plugin --profile web add dsh-go-usageorb
+```
+
+装完重启一次引擎，反代的看护进程才会被巡逻插件拉起来。
+
 代理默认监听 `127.0.0.1:8788`，而这个插件的 `USAGE_ORB_BASES` 默认值就是 `https://api.mistral.ai,http://127.0.0.1:8788`，所以两件都装好时不需要额外配置。代理换了端口就显式指定：
 
 ```sh
