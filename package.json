@@ -10,7 +10,8 @@
     "cordis",
     "mistral",
     "usage",
-    "quota"
+    "quota",
+    "dsh-plugin"
   ],
   "exports": {
     ".": "./index.js",

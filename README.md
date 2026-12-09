@@ -1,8 +1,18 @@
 # dsh-go-usageorb
 
+[![npm](https://img.shields.io/npm/v/dsh-go-usageorb.svg)](https://www.npmjs.com/package/dsh-go-usageorb)
+[![license](https://img.shields.io/npm/l/dsh-go-usageorb.svg)](LICENSE)
+[![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-2aa198.svg)](https://github.com/topics/dsh-plugin)
+
 给 DSH Go 用的悬浮用量球：显示 Mistral 订阅额度，点开看本机 token 消耗。数据全部留在本机。
 
 A floating usage orb for DSH Go. It shows your Mistral plan budget and local token totals; nothing leaves the machine.
+
+```sh
+dsh plugin --profile web add dsh-go-usageorb
+```
+
+装完在 `$DSH_HOME/dsh-go/ui.json` 里放上 `shell.overlay` 座位（见下），球就出现在界面上。
 
 ## 显示什么
 
