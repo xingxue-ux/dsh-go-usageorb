@@ -84,6 +84,25 @@ dsh plugin --profile web remove dsh-go-usageorb
 
 凭据不会从 `.credentials.yaml` 之类文件里读取，也不会写进视图或日志。
 
+## 和 Mistral 计费路由代理一起用
+
+本插件**不依赖**代理：单独装上也能直连 `api.mistral.ai` 查到预算。
+
+但如果本机装了给请求补 `metadata.call_source` 的注入代理（例如 `mistral-fandai`），Mistral 会把调用记到 **vibe_budget**，而不是那个更容易打满的 api_budget。这时浮标的价值才完整——同一块卡片里同时看到两本账：
+
+| 组件 | 负责 |
+|---|---|
+| `dsh-go-usageorb`（本插件） | 只读展示：两本预算的百分比、上限、重置日，以及本机 token |
+| 反代（如 `mistral-fandai`） | 计费路由：给请求补 `metadata.call_source`，让第三方客户端的调用落在 Vibe 额度上 |
+
+代理默认监听 `127.0.0.1:8788`，而这个插件的 `USAGE_ORB_BASES` 默认值就是 `https://api.mistral.ai,http://127.0.0.1:8788`，所以两件都装好时不需要额外配置。代理换了端口就显式指定：
+
+```sh
+USAGE_ORB_BASES="http://127.0.0.1:8788,https://api.mistral.ai"
+```
+
+两个插件各自独立安装、独立卸载：只装浮标不会启动任何代理，只装代理也不影响浮标（浮标会退化成只显示 token）。
+
 ## 数据来源
 
 - **额度**：`GET /v1/billing/budget`，返回 `api_budget` 与 `vibe_budget` 两本账。这是 Mistral 的公开 beta 路由，随时可能变动；拿不到就按上面的降级处理。
