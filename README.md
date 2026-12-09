@@ -40,10 +40,10 @@ dsh plugin --profile web add dsh-go-usageorb
 
 ### 从 Release 的 tgz
 
-从 [Releases](https://github.com/xingxue-ux/dsh-go-usageorb/releases) 下载 `dsh-go-usageorb-0.5.0.tgz`：
+从 [Releases](https://github.com/xingxue-ux/dsh-go-usageorb/releases) 下载 `dsh-go-usageorb-0.5.1.tgz`：
 
 ```sh
-dsh plugin --profile web add ./dsh-go-usageorb-0.5.0.tgz
+dsh plugin --profile web add ./dsh-go-usageorb-0.5.1.tgz
 ```
 
 DSH Go 也可以在「设置 → 插件 → 从本地导入」里直接选这个 tgz。

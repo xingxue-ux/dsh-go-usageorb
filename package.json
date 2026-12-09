@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-usageorb",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Floating usage orb for DSH Go: Mistral budget plus local token totals, tap for details.",
   "type": "module",
   "license": "MIT",

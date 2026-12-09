@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'local-usage-orb-web',
+  id: 'dsh-go-usageorb',
   factory(require) {
     const React = require('react')
     const h = React.createElement
